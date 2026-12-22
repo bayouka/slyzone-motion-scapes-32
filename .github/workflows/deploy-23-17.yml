@@ -1,11 +1,10 @@
 name: Deploy 23-17 demo
 on:
   push:
-    branches: [demo-23-17]
+    branches: [main]
     paths:
       - 'demo-23-17/**'
       - 'wrangler.23-17.jsonc'
-      - '.github/workflows/deploy-23-17.yml'
 permissions:
   contents: read
 concurrency:
@@ -21,9 +20,6 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-      - name: Verify credentials
-        run: test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
-      - name: Deploy isolated demo
-        run: npx --yes wrangler@4.149.0 deploy --config wrangler.23-17.jsonc
+        with: { node-version: 24 }
+      - run: test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
+      - run: npx --yes wrangler@4.149.0 deploy --config wrangler.23-17.jsonc
