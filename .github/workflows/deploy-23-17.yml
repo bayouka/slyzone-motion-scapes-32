@@ -1,8 +1,10 @@
 name: Deploy 23-17 demo
 on:
   push:
-    branches: [demo-23-17]
-    paths: ['demo-23-17/**']
+    branches: [main]
+    paths:
+      - 'demo-23-17/**'
+      - 'wrangler.23-17.jsonc'
 permissions:
   contents: read
 concurrency:
